@@ -1,12 +1,14 @@
 .main_home {
   padding-top: 100px;
   padding-bottom: 50px;
+  font-family: "Italianno", cursive;
 }
 
 .container_home {
   width: 90%;
   max-width: 1440px;
   margin: 0 auto;
+  
 
 }
 
@@ -23,6 +25,11 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 10%;
+  
+}
+
+.secao_cards h2{
+  font-family: "Italianno", cursive;
 }
 
 .whatsapp {
@@ -65,6 +72,7 @@ footer p {
   display: flex;
   justify-content: center;
   font-size: 54px;
+  font-family: "Italianno", cursive;
 }
 
 

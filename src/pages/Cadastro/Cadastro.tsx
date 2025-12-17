@@ -8,6 +8,7 @@ import ModalCustomizado from '../../components/ModalCustomizado/ModalCustomizado
 import { NumericFormat } from 'react-number-format';
 import { deletePizza, enviarFotoParaAPI, getProdutos, postPizza } from '../../services/PizzaService';
 
+
 export default function Cadastro() {
 
     const [pizzas, setPizzas] = useState<Pizza[]>([]);
@@ -60,6 +61,8 @@ export default function Cadastro() {
         }
     }
 
+
+
     const carregarImagem = (img: ChangeEvent<HTMLInputElement>) => {
         const file = img.target.files?.[0];
         if (file?.type.includes("image")) {
@@ -85,7 +88,7 @@ export default function Cadastro() {
         e.preventDefault();
 
         if (!nomePizza || !categorias || !preco) {
-            exibirModalDeErroOuSucesso("Campos obrigatórios", "Preencha o nome, categorias e preço do Pizza");
+            exibirModalDeErroOuSucesso("Campos obrigatórios", "Preencha o nome, categorias e preço do Produto");
             return;
         }
 
@@ -110,11 +113,11 @@ export default function Cadastro() {
 
         try {
             await postPizza(novoPizza);
-            exibirModalDeErroOuSucesso("Sucesso", "Novo Pizza cadastrado com sucesso!");
+            exibirModalDeErroOuSucesso("Sucesso", "Novo Produto cadastrado com sucesso!");
             fetchPizzas();
             limparDados();
         } catch (error) {
-            exibirModalDeErroOuSucesso("Erro", "Erro ao cadastrar o novo Pizza");
+            exibirModalDeErroOuSucesso("Erro", "Erro ao cadastrar o novo Produto");
         }
 
     }
@@ -128,7 +131,7 @@ export default function Cadastro() {
     return (
         <>
             <Header />
-            <main>
+            <main className="main_cadastro imagem_fundo">
                 <h1 className="acessivel">tela de cadastro e listagem de produtos</h1>
 
                 <form onSubmit={handleSubmit} className="container_cadastro">
@@ -138,7 +141,7 @@ export default function Cadastro() {
                     <div className="box_cadastro">
                         <div className="cadastro_coluna1">
                             <div className="Pizzas">
-                                <label htmlFor="Pizza">Pizza</label>
+                                <label htmlFor="Pizza">Produto:</label>
                                 <input
                                     type="text"
                                     id="Pizza"
@@ -150,11 +153,11 @@ export default function Cadastro() {
 
                             <div className="categoria_img">
                                 <div className="categoria">
-                                    <label htmlFor="cat">Categoria</label>
+                                    <label htmlFor="cat">Categoria:</label>
                                     <input
                                         type="text"
                                         id="cat"
-                                        placeholder='Chocolate, Morango, Coco...'
+                                        placeholder='Pizzas, Molhos, Lazanha...'
                                         value={categorias}
                                         onChange={c => setCategorias(c.target.value)}
                                     />
@@ -180,8 +183,8 @@ export default function Cadastro() {
                             </div>
 
 
-                            <div className="valor">
-                                <label htmlFor="val">Valor</label>
+                            <div className="Valor">
+                                <label htmlFor="val">Preço:</label>
                                 <NumericFormat
                                     id='val'
                                     placeholder='Insira o preço (R$)'
@@ -202,18 +205,22 @@ export default function Cadastro() {
 
 
                         </div>
+
+                        <div className="cadastro_coluna2">
+                            <label htmlFor="desc">Descrição:</label>
+                            <textarea
+                                className='descricao'
+                                id="desc"
+                                maxLength={200}
+                                placeholder='Escreva detalhes sobre o Produto'
+                                value={descricao}
+                                onChange={d => setDescricao(d.target.value)}
+                            />
+                        </div>
+
                     </div>
 
-                    <div className="cadastro_coluna2">
-                        <label htmlFor="desc">Descrição</label>
-                        <textarea
-                            id="desc"
-                            maxLength={200}
-                            placeholder='Escreva detalhes sobre o Pizza'
-                            value={descricao}
-                            onChange={d => setDescricao(d.target.value)}
-                        />
-                    </div>
+
                     <div>
 
 
@@ -239,7 +246,7 @@ export default function Cadastro() {
                             {
                                 pizzas.map((b: Pizza) => (
                                     <tr>
-                                        <td data-cell="Pizza: ">{b.nome}</td>
+                                        <td data-cell="Produto: ">{b.nome}</td>
                                         <td data-cell="Categoria: "> {b.categorias.map(c => c.charAt(0).toUpperCase() + c.slice(1)).join(", ")} </td>
                                         <td data-cell="Descrição: ">{b.descricao || "Não informado"}</td>
                                         <td data-cell="Valor: "> {formatosServices.PrecoBR(b.preco)} </td>
@@ -257,7 +264,6 @@ export default function Cadastro() {
                     </table>
                 </section>
             </main>
-            <Footer />
 
 
             <ModalCustomizado
@@ -276,7 +282,7 @@ export default function Cadastro() {
                 mostrarModalQuando={aposConfirmacaoDePizzaRemovido}
                 aoCancelar={() => setAposConfirmacaoDePizzaRemovido(false)}
                 titulo='Sucesso'
-                corpo='Pizza removido!'
+                corpo='Produto removido!'
             />
 
 

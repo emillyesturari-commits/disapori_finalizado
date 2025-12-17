@@ -7,7 +7,7 @@ import Carrossel from '../../components/Carrossel/Carrossel';
 import Header from '../../components/Header/Header';
 import { useLocation, useParams } from 'react-router-dom';
 import { getProdutos } from '../../services/PizzaService';
-// import casaDiSapori404 from '../../'
+import casaDiSapori404 from '../../assets/WhatsApp Image 2025-12-17 at 12.08.07.jpeg'
 
 
 export default function Produtos() {
@@ -100,19 +100,14 @@ export default function Produtos() {
               />
             ))
           }
-           {/* {
-              pizza.length == 0 && 
+            {
+              produtos.length == 0 && 
               <div className='jacquin404'>
                 <h3>O termo pesquisado <br />não foi encontrado</h3>
                 <img src={casaDiSapori404} alt="foto_termo_nao_encontrado" />
               </div>
-            } */}
-          {
-            produtos.length == 0 &&
-            <div className='casaDeSapori404'><h3>O termo pesquisado <br />Não foi encontrado</h3>
-
-            </div>
-          }
+            } 
+          
 
         </section>
 

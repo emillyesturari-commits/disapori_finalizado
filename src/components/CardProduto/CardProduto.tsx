@@ -1,6 +1,6 @@
 import type { CardProdutoProps } from '../../types/CardProdutoProps';
 import './CardProduto.css';
-import pizza_default from "../../assets/Logo.svg";
+import pizza_default from "../../assets/imagem sem imagem.jpeg";
 import { formatosServices } from "../../services/FormatosService"
 
 
